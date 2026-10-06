@@ -3,7 +3,9 @@
   ansible.builtin.systemd:
     daemon_reload: true
 
-- name: Reload fail2ban
+# restart statt reload: reload nach geaendertem logpath laesst die Jail ohne
+# inotify-Watch zurueck, sie liest dann still nichts mehr.
+- name: Restart fail2ban
   ansible.builtin.systemd:
     name: fail2ban
-    state: reloaded
+    state: restarted

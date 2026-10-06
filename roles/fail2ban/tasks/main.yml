@@ -14,7 +14,7 @@
         mode: '0755'
 
     - name: Manage jail config
-      notify: Reload fail2ban
+      notify: Restart fail2ban
       ansible.builtin.template:
         src: jail.local.j2
         dest: /etc/fail2ban/jail.d/managed.local
@@ -33,7 +33,7 @@
         {{ fail2ban_found.files | map(attribute='path') | map('basename')
            | reject('in', fail2ban_filters.keys() | map('regex_replace', '^(.*)$', fail2ban_filter_prefix ~ '\1.conf') | list)
            | list }}
-      notify: Reload fail2ban
+      notify: Restart fail2ban
       ansible.builtin.file:
         path: "/etc/fail2ban/filter.d/{{ item }}"
         state: absent
@@ -41,7 +41,7 @@
     - name: Manage filters
       loop: "{{ fail2ban_filters | dict2items }}"
       loop_control: {loop_var: filter, label: "{{ filter.key }}"}
-      notify: Reload fail2ban
+      notify: Restart fail2ban
       ansible.builtin.template:
         src: filter.conf.j2
         dest: "/etc/fail2ban/filter.d/{{ fail2ban_filter_prefix }}{{ filter.key }}.conf"
