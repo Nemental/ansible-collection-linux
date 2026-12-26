@@ -1,3 +1,11 @@
+## [1.5.1](https://github.com/Nemental/ansible-collection-linux/compare/1.5.0...1.5.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **diskmgmt:** remove device from task name ([c728701](https://github.com/Nemental/ansible-collection-linux/commit/c7287019a6150ce1ac2fb754dd9a5d52e2fde4f4))
+* **fail2ban:** restart instead of reload on config change ([e3bda0a](https://github.com/Nemental/ansible-collection-linux/commit/e3bda0a42c26ca6b80fb6bd421b97128e31a69ba))
+
 # [1.5.0](https://github.com/Nemental/ansible-collection-linux/compare/1.4.0...1.5.0) (2026-09-26)
 
 
