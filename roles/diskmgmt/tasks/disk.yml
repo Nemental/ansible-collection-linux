@@ -22,7 +22,7 @@
           ansible.builtin.set_fact:
             diskmgmt_is_formatted: "{{ _lsblk_device.fstype is not none or (_lsblk_device.children | default([]) | length > 0) }}"
 
-        - name: Confirm formatting of {{ disk.device }}
+        - name: Confirm formatting
           ansible.builtin.pause:
             prompt: "The device {{ disk.device }} is unformatted and will be formatted as {{ disk.fstype }}. Type 'yes' to continue:"
             echo: true
